@@ -18,7 +18,7 @@ export const sizeMb: Record<App, number> = { Ship: 27, Muso: 26 };
 // similynk-ship-v1.3.1-32bit.apk. When both apps update together they share one
 // release; an app that updates on its own gets its own tag here.
 /** The GitHub release tag that holds each app's current APKs. */
-export const releaseTags: Record<App, string> = { Ship: 'similynk-v1.3.3', Muso: 'similynk-v1.4.0' };
+export const releaseTags: Record<App, string> = { Ship: 'similynk-v1.3.3', Muso: 'similynk-v1.4' };
 
 export const RELEASES_PAGE = 'https://github.com/similynk/similynk/releases';
 
