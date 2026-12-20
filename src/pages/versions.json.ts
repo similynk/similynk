@@ -1,6 +1,11 @@
-import { apkUrl, versions, type App } from '../data/site';
+import { apkUrl, minVersions, versions, type App } from '../data/site';
 
-const entry = (app: App) => ({ version: versions[app], apk: apkUrl(app), apk32: apkUrl(app, 32) });
+const entry = (app: App) => ({
+  version: versions[app],
+  min_version: minVersions[app],
+  apk: apkUrl(app),
+  apk32: apkUrl(app, 32),
+});
 
 // Similynk Messenger and Music installs still read the old keys; a version above theirs
 // offers them the Ship and Muso downloads.

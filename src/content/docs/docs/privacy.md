@@ -3,7 +3,7 @@ title: Privacy policy
 description: What Ship and Muso collect, why, who can see it, and how to download or delete it.
 ---
 
-_Last updated: 19 November 2026_
+_Last updated: 20 December 2026_
 
 Similynk makes **Ship** and **Muso**: the Android apps and the websites at ship.similynk.com, muso.similynk.com and www.similynk.com. This page explains what we collect, why, and the choices you have. We don't sell your data, we don't show ads, and we don't use advertising or analytics trackers.
 
@@ -17,7 +17,9 @@ Similynk makes **Ship** and **Muso**: the Android apps and the websites at ship.
 
 **What you share in Ship.** Messages, photos, videos and voice messages in chats, your location when you choose to share it in a chat, stories, reactions, posts, comments and likes, memories and milestones, and anything you report to us.
 
-**Your music in Muso.** Liked songs, albums and artists, playlists, play history and counts, your listening streak, the listening rooms you create or join, playlists you import from a Spotify or JioSaavn link, and issue reports you file.
+**Your music in Muso.** Liked songs, albums and artists, playlists, play history and counts, your listening streak, the listening rooms you create or join, playlists you import from a Spotify or JioSaavn link, and issue reports you file. Your most played songs and likes count towards the mixes of your family and circles and towards taste matches; others see only the mix and the score, never which songs you played.
+
+**Muso Pro.** If you buy Muso Pro: the plan, the amount, the UPI reference (UTR) you enter, when you paid and when your plan starts and ends, the family invite codes on your plan and who used them, and any coupon you use. We never see your UPI PIN or bank details. Admins see this to check payments, and every admin action is logged.
 
 **How you use the apps.** Which Similynk apps you use and when you last opened them, and, if you leave them switched on, when you were last online and whether you have read a message. You can turn last seen and read receipts off in Settings.
 
@@ -45,7 +47,7 @@ Your posts, profile details and connections follow the visibility you choose. Ch
 - **Google** provides Google sign-in.
 - **YouTube** supplies the music in Muso. When you play a song, it is requested from YouTube.
 - **LRCLIB** supplies song lyrics. Muso sends it the song's title and artist, nothing about you.
-- **Spotify and JioSaavn**: when you import a playlist, our server reads the public playlist from the link you paste. Nothing about you is sent.
+- **Spotify, JioSaavn, Apple Music and YouTube Music**: when you import a playlist, our server reads the public playlist from the link you paste. Nothing about you is sent.
 - **OpenStreetMap** draws the map for a location shared in a chat. Tapping it opens Google Maps.
 
 These providers only process data to run the service for us.
@@ -56,7 +58,7 @@ In Ship you can choose family who can look after your profile if you pass away. 
 
 ## Keeping and deleting your data
 
-We keep your data while your account exists. Some things clear themselves: notifications after 90 days, and listening rooms when they expire.
+We keep your data while your account exists. Some things clear themselves: notifications after 90 days, and listening rooms when they expire. When you clear your listening history, it and your saved year recaps leave your phone and your stats at once, and the copy we keep is deleted after 30 days, so you can restore them until then.
 
 - **Download your data** from your page in Ship or Muso (tap your picture).
 - **Delete your account** from the same page. This permanently deletes your profile, chats, posts, photos, family links and library in both apps. See [Delete your account](/docs/delete-account/).

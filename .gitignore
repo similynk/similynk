@@ -29,6 +29,7 @@ pnpm-debug.log*
 
 # Local-only: the database reference for every Similynk app
 /supabase/
+/mongodb/
 
 # Local-only: release text to paste into GitHub Releases
 /releases.md

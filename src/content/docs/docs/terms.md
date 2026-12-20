@@ -3,7 +3,7 @@ title: Terms of service
 description: The rules for using Ship, Muso and the Similynk websites.
 ---
 
-_Last updated: 19 November 2026_
+_Last updated: 20 December 2026_
 
 These terms cover **Ship** and **Muso**: the Android apps and the websites at ship.similynk.com, muso.similynk.com and www.similynk.com. By using them you agree to these terms and to our [Privacy policy](/docs/privacy/).
 
@@ -33,9 +33,20 @@ We may remove content or close accounts that break these rules.
 
 Muso plays music from YouTube for your personal, non-commercial listening. Songs you download stay inside Muso or in the folder you choose, for your own use. Respect the rights of artists and other rights holders.
 
+## Muso Pro
+
+Muso Pro is an optional paid plan with extra features in Muso. Every song stays free without it.
+
+- **Prices** are shown in Muso before you pay: ₹69 a month, ₹699 a year, ₹1,699 a year for a family of 3, or ₹2,699 a year for a family of 5.
+- **Paying.** You pay by UPI to the QR code shown in Muso and enter the UTR. We check each payment by hand, usually within 24 hours, and Pro starts once it's checked. Pay the exact amount shown, to the QR in Muso only.
+- **No automatic renewal.** A plan ends on its end date. To keep Pro, pay again; a renewal starts when your current plan ends.
+- **Family plans.** The payer gets one invite code for each person. Anyone who joins has Pro for as long as the payer's plan lasts.
+- **Codes.** Coupon and family codes are for the people they were given to. A code can't be exchanged for money.
+- **Problems with a payment.** Mail **hello@similynk.com** with your UTR and we'll sort it out.
+
 ## The service
 
-Ship and Muso are free. We work to keep them running and safe, but they are provided as they are, without guarantees that they will always be available or free of mistakes. As far as the law allows, we are not liable for indirect losses or for content other people share.
+Ship and Muso are free to use. We work to keep them running and safe, but they are provided as they are, without guarantees that they will always be available or free of mistakes. As far as the law allows, we are not liable for indirect losses or for content other people share.
 
 ## Changes
 

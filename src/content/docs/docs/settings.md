@@ -7,7 +7,7 @@ Open **Settings** from the bottom bar in the app, or the sidebar on the web.
 
 ## Appearance
 
-Choose **Dark**, **Light** or **System** (follows your phone or computer), and one of 17 **accent colours**. Ship and Muso offer the same themes and colours, so you can match both apps.
+Choose **Dark**, **Light** or **System** (follows your phone or computer), and an **accent colour**. Ship has 17 colours. In Muso, Black and White (the default), Orange, Green, Blue and Pink are free, and [Muso Pro](/docs/muso/#muso-pro) adds all 20 colours plus one of your own.
 
 ## Notifications
 

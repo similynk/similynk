@@ -1,0 +1,191 @@
+---
+// similynk.com/u/<id or Pro link>: one profile link for every Similynk app.
+// Vercel sends every /u/* path here; the script reads the path and shows the
+// person's card, with buttons to open them in Ship or Muso.
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { SUPABASE_URL, SUPABASE_KEY, webApps } from '../../data/site';
+---
+
+<Base title="A profile on Similynk" description="See this person on Ship or Muso.">
+  <Nav />
+  <main class="profile-page">
+    <section class="card" id="card" aria-live="polite">
+      <div class="banner" id="banner"></div>
+      <div class="body">
+        <div class="avatar" id="avatar"></div>
+        <h1 id="name">Loading…</h1>
+        <p class="handle" id="handle"></p>
+        <p class="bio" id="bio"></p>
+        <ul class="stats" id="stats" hidden>
+          <li><b id="followers">0</b><span>followers</span></li>
+          <li><b id="following">0</b><span>following</span></li>
+          <li><b id="streak">0</b><span>day streak</span></li>
+        </ul>
+        <div class="actions" id="actions" hidden>
+          <a class="btn primary" id="open-ship" href={webApps.Ship}>Open in Ship</a>
+          <a class="btn outline" id="open-muso" href={webApps.Muso}>Open in Muso</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<script is:inline define:vars={{ url: SUPABASE_URL, key: SUPABASE_KEY, ship: webApps.Ship, muso: webApps.Muso }}>
+  const $ = (id) => document.getElementById(id);
+  const rpc = async (fn, body) => {
+    const res = await fetch(`${url}/rest/v1/rpc/${fn}`, {
+      method: 'POST',
+      headers: { apikey: key, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    return res.ok ? res.json() : null;
+  };
+  const banners = {
+    ember: ['#E25E00', '#B6549E'], sunset: ['#FFB347', '#E2457A', '#5B2A86'],
+    ocean: ['#0E2A47', '#1B6CA8', '#3FC1C9'], forest: ['#0B2B1F', '#1F6E43', '#8BC34A'],
+    midnight: ['#0D0D16', '#2A2350', '#5B47B8'],
+  };
+  const fmt = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}K` : String(n ?? 0));
+  const missing = () => {
+    $('name').textContent = 'No one here';
+    $('bio').textContent = 'This profile link doesn’t match anyone. Check the link and try again.';
+    document.title = 'Profile not found · Similynk';
+  };
+
+  (async () => {
+    const raw = decodeURIComponent(location.pathname.replace(/^\/u\/?/, '').replace(/\/$/, ''));
+    if (!raw) return missing();
+    let id = /^[0-9a-f-]{36}$/i.test(raw) ? raw : null;
+    try {
+      if (!id && /^@?[a-z0-9._]{3,30}$/i.test(raw)) id = await rpc('profile_id', { handle: raw });
+      const card = id ? await rpc('profile_card', { owner: id }) : null;
+      if (!card || !card.name) return missing();
+
+      document.title = `${card.name} · Similynk`;
+      $('name').textContent = card.name;
+      const tag = card.handle || card.username;
+      $('handle').textContent = tag ? `@${tag}` : '';
+      $('bio').textContent = card.bio || '';
+      $('followers').textContent = fmt(card.followers);
+      $('following').textContent = fmt(card.following);
+      $('streak').textContent = fmt(card.streak);
+      $('stats').hidden = false;
+
+      const colours = banners[card.banner] || banners.ember;
+      $('banner').style.background = card.banner_url
+        ? `center / cover no-repeat url("${encodeURI(card.banner_url)}")`
+        : `linear-gradient(120deg, ${colours.join(', ')})`;
+      const avatar = $('avatar');
+      avatar.style.background = card.avatar_color || '#E25E00';
+      if (card.ring) avatar.style.boxShadow = `0 0 0 3px var(--bg), 0 0 0 6px ${card.ring.startsWith('#') ? card.ring : 'var(--accent)'}`;
+      if (card.avatar_url) {
+        const img = document.createElement('img');
+        img.src = card.avatar_url; img.alt = ''; img.referrerPolicy = 'no-referrer';
+        img.onerror = () => { img.remove(); avatar.textContent = card.name[0].toUpperCase(); };
+        avatar.append(img);
+      } else {
+        avatar.textContent = card.name[0].toUpperCase();
+      }
+
+      $('open-ship').href = `${ship}/u/${id}`;
+      $('open-muso').href = `${muso}/u/${id}`;
+      $('actions').hidden = false;
+    } catch {
+      $('name').textContent = 'Couldn’t load this profile';
+      $('bio').textContent = 'Check your connection and try again.';
+    }
+  })();
+</script>
+
+<style>
+  .profile-page {
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+    padding: 48px 20px 72px;
+  }
+  .card {
+    width: min(420px, 100%);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .banner {
+    height: 120px;
+    background: linear-gradient(120deg, var(--line), var(--line-2));
+  }
+  .body {
+    padding: 0 24px 26px;
+    text-align: center;
+  }
+  .avatar {
+    width: 96px;
+    height: 96px;
+    margin: -48px auto 12px;
+    border-radius: 50%;
+    border: 4px solid var(--panel);
+    background: var(--line-2);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #fff;
+    font-size: 38px;
+    font-weight: 800;
+  }
+  .avatar :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--ink);
+  }
+  .handle {
+    margin: 2px 0 0;
+    color: var(--ink-3);
+    font-size: 14px;
+  }
+  .bio {
+    margin: 12px 0 0;
+    color: var(--ink-2);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .stats {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+  .stats li {
+    display: grid;
+  }
+  .stats b {
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .stats span {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+  .actions[hidden],
+  .stats[hidden] {
+    display: none;
+  }
+</style>

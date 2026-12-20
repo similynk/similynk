@@ -1,3 +1,4 @@
 {
-  "redirects": [{ "source": "/downloads/:file", "destination": "/#download", "permanent": true }]
+  "redirects": [{ "source": "/downloads/:file", "destination": "/#download", "permanent": true }],
+  "rewrites": [{ "source": "/u/:path*", "destination": "/u/" }]
 }
