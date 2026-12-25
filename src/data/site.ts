@@ -12,7 +12,7 @@ export const minVersions: Record<App, string> = { Ship: '1.0.0', Muso: '1.0.0' }
 export const versionLabel = `Ship ${versions.Ship} · Muso ${versions.Muso}`;
 
 /** The 64-bit APKs' sizes, rounded to the nearest MB. */
-export const sizeMb: Record<App, number> = { Ship: 27, Muso: 26 };
+export const sizeMb: Record<App, number> = { Ship: 27, Muso: 27 };
 
 // The APKs are files on GitHub Releases, named like similynk-ship-v1.3.1.apk and
 // similynk-ship-v1.3.1-32bit.apk. When both apps update together they share one
@@ -34,7 +34,7 @@ export const webApps: Record<App, string> = {
 };
 
 export const latest = {
-  badge: 'Muso 1.4.0: Muso Pro, coupon codes, and Song Info with more about each song',
+  badge: 'Muso 1.4.0: Muso Pro, a new Explore made for you, and downloading part of a song',
   href: '/docs/updates/',
 };
 
@@ -44,8 +44,8 @@ export const whatsNew = {
   items: [
     { bold: 'Muso Pro', rest: 'from ₹58 a month', href: '/docs/muso/#muso-pro' },
     { bold: 'Co-hosts', rest: 'in Rooms', href: '#muso' },
-    { bold: 'Paste a link', rest: 'from YouTube Music', href: '#muso' },
-    { bold: 'More in Song Info', rest: '', href: '#muso' },
+    { bold: 'Explore', rest: 'picked for you', href: '/docs/muso/#music-for-you' },
+    { bold: 'Part of a song', rest: 'to download', href: '/docs/muso/#downloads' },
   ],
 };
 

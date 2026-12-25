@@ -3,7 +3,7 @@ title: Privacy policy
 description: What Ship and Muso collect, why, who can see it, and how to download or delete it.
 ---
 
-_Last updated: 20 December 2026_
+_Last updated: 25 December 2026_
 
 Similynk makes **Ship** and **Muso**: the Android apps and the websites at ship.similynk.com, muso.similynk.com and www.similynk.com. This page explains what we collect, why, and the choices you have. We don't sell your data, we don't show ads, and we don't use advertising or analytics trackers.
 
@@ -17,7 +17,7 @@ Similynk makes **Ship** and **Muso**: the Android apps and the websites at ship.
 
 **What you share in Ship.** Messages, photos, videos and voice messages in chats, your location when you choose to share it in a chat, stories, reactions, posts, comments and likes, memories and milestones, and anything you report to us.
 
-**Your music in Muso.** Liked songs, albums and artists, playlists, play history and counts, your listening streak, the listening rooms you create or join, playlists you import from a Spotify or JioSaavn link, and issue reports you file. Your most played songs and likes count towards the mixes of your family and circles and towards taste matches; others see only the mix and the score, never which songs you played.
+**Your music in Muso.** Liked songs, albums and artists, playlists, play history and counts, your listening streak, the listening rooms you create or join, playlists you import from a Spotify or JioSaavn link, the country, languages and artists you pick for Explore, and issue reports you file. Muso suggests your country from your internet connection, and you can change it. Your most played songs and likes count towards the mixes of your family and circles and towards taste matches; others see only the mix and the score, never which songs you played.
 
 **Muso Pro.** If you buy Muso Pro: the plan, the amount, the UPI reference (UTR) you enter, when you paid and when your plan starts and ends, the family invite codes on your plan and who used them, and any coupon you use. We never see your UPI PIN or bank details. Admins see this to check payments, and every admin action is logged.
 

@@ -5,7 +5,7 @@ description: How to get help with Ship and Muso, report a problem, or contact us
 
 ## Get help in the app
 
-In **Ship** or **Muso**, open **Settings › Help**. You'll find guides, and you can report a problem or suggest an idea. You can follow what happens to your report there, and see what others have reported.
+In **Ship** or **Muso**, open **Settings › Help**. You'll find guides, and you can report a problem or suggest an idea. You can follow what happens to your report there, and see what others have reported. In Muso you need to be signed in to see reports.
 
 ## Contact us
 

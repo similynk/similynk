@@ -5,6 +5,19 @@ description: Your library, listening together, sharing songs, and Muso Pro.
 
 Listen to any song, keep liked songs, albums and playlists, and open a **listening room** to play in sync with others, on the web or the app, using its 8-character invite code. What you like can appear on your profile; you decide how much and who sees it.
 
+## Music for you
+
+The first time you open Muso, a short tour asks for your **country**, **languages** and **favourite artists**. Explore uses them to show today's hits, new music and artists near your taste. You can skip the artists, and change any of it later in Settings.
+
+You don't need an account to listen. Sign in any time from the top right to keep your library on every device.
+
+## Downloads
+
+In the Android app, signed-in people can download songs to play without internet. Tap **Download** on a song, then:
+
+- **Full song** saves all of it, free.
+- **Part of it** saves just the bit you love. Drag the ends of the box to pick it, and drag the drop to play from anywhere inside. You can fade it in and out, or pick it by lyrics. Trying it is free; saving a part needs Muso Pro.
+
 ## Sharing with Ship
 
 - Open a song's menu and choose **Send in a chat** to send it to any of your Ship chats.
@@ -22,7 +35,7 @@ Every song is free in Muso, for everyone. Muso Pro adds extras and pays for runn
 | Family of 3 | ₹1,699 a year |
 | Family of 5 | ₹2,699 a year |
 
-**What you get:** every colour plus one of your own; a coloured ring, the Pro badge and a profile link of your own; 4 more lyrics looks, one of them animated (and lyrics on your lock screen in the app); stats for 3 months, 6 months and a year; milestones; 3 streak freezes a month; taste match and mixes from your family and circles; private rooms, up to 250 people, 5 co-hosts and 24 hours, scheduled rooms and reactions; collaborative playlists; saved queues; merging playlists; and importing from Spotify, JioSaavn, Apple Music and YouTube Music.
+**What you get:** every colour plus one of your own; a coloured ring, the Pro badge and a profile link of your own; 4 more lyrics looks, one of them animated (and lyrics on your lock screen in the app); stats for 3 months, 6 months and a year; milestones; 3 streak freezes a month; taste match and mixes from your family and circles; private rooms, up to 250 people, 5 co-hosts and 24 hours, scheduled rooms and reactions; collaborative playlists; saved queues; merging playlists; downloading a part of a song (in the app); and importing from Spotify, JioSaavn, Apple Music and YouTube Music.
 
 ### Paying
 
