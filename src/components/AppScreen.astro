@@ -1,0 +1,700 @@
+---
+// Small drawn pictures of the apps, in their own (always dark) colours. Every
+// size is in em, so a screen scales with the font size it's given.
+interface Props {
+  name: 'chats' | 'family' | 'story' | 'explore' | 'player' | 'part' | 'ship-web' | 'muso-web';
+}
+const { name } = Astro.props;
+
+const chats = [
+  { who: 'Grandma', text: 'Did you eat?', at: '9:41', new: 2, c: '#be185d' },
+  { who: 'Our family', text: 'Ethan: Photos are up', at: '9:30', new: 5, c: '#e25e00' },
+  { who: 'Chloe', text: 'You: See you at 6 ✓✓', at: '8:52', c: '#4f46e5' },
+  { who: 'College friends', text: 'Maya: Same place?', at: 'Mon', c: '#0f766e' },
+  { who: 'Uncle Sam', text: 'Voice message · 0:24', at: 'Mon', c: '#92400e' },
+  { who: 'Maya', text: 'You: Happy birthday!', at: 'Sun', c: '#1b6ca8' },
+];
+const covers = [
+  'radial-gradient(circle at 70% 30%,#ffd9a0 0 14%,transparent 15%),linear-gradient(160deg,#f59e0b,#be185d)',
+  'radial-gradient(circle at 30% 75%,#1e1b4b 0 34%,transparent 35%),linear-gradient(135deg,#38bdf8,#4f46e5)',
+  'linear-gradient(115deg,transparent 48%,#052e2b 49% 62%,transparent 63%),linear-gradient(160deg,#4ade80,#0f766e)',
+  'radial-gradient(circle at 50% 50%,transparent 0 22%,#fecdd3 23% 28%,transparent 29%),linear-gradient(160deg,#fb7185,#7c2d12)',
+  'linear-gradient(0deg,#0b1026 32%,transparent 33%),linear-gradient(180deg,#312e81,#f472b6)',
+];
+const hits = [
+  ['Golden Hour Drive', 'Nova Lane'],
+  ['Blue Rooms', 'Kairo'],
+  ['Green Light', 'The Harbours'],
+  ['Red Thread', 'Isla May'],
+  ['Night Ferry', 'Low Tide'],
+];
+const letter = (who: string) => who[0];
+
+// A made-up song's loudness: soft verse, loud chorus, with a beat all through.
+const wave = Array.from({ length: 62 }, (_, i) => {
+  const loud = i < 16 ? 0.42 : i < 46 ? 0.92 : 0.55;
+  return Math.round(loud * (0.42 + 0.58 * Math.abs(Math.sin(i * 1.9) * Math.cos(i * 0.37))) * 100);
+});
+---
+
+{name === 'chats' && (
+  <div class="screen">
+    <div class="top"><b>Chats</b><i class="av me">Y</i></div>
+    <div class="search">Search</div>
+    {chats.map((c) => (
+      <div class="line">
+        <i class="av" style={`background:${c.c}`}>{letter(c.who)}</i>
+        <span><b>{c.who}</b><small>{c.text}</small></span>
+        <span class="end"><small>{c.at}</small>{c.new && <em>{c.new}</em>}</span>
+      </div>
+    ))}
+  </div>
+)}
+
+{name === 'family' && (
+  <div class="screen">
+    <div class="top"><b>Family</b><i class="pill">+ Add</i></div>
+    <svg viewBox="0 0 160 214" class="tree">
+      <g fill="none" stroke="#5c5d68" stroke-width="1.2">
+        <path d="M52 24H108M80 24V58M40 58H120M40 58V74M120 58V74" />
+        <path d="M80 96V126M40 86H80M28 126H132M28 126V142M132 126V142" />
+      </g>
+      <path d="M80 86V142" fill="none" stroke="#e25e00" stroke-width="1.8" />
+      <path d="M40 86H80" fill="none" stroke="#e25e00" stroke-width="1.8" />
+      {[
+        [52, 24, '#92400e', 'Grandpa'],
+        [108, 24, '#be185d', 'Grandma'],
+        [40, 86, '#1b6ca8', 'Dad'],
+        [120, 86, '#0f766e', 'Aunt Zoe'],
+        [28, 154, '#4f46e5', 'Ethan'],
+        [80, 154, '#e25e00', 'You'],
+        [132, 154, '#be185d', 'Chloe'],
+      ].map(([x, y, c, who]) => (
+        <g>
+          <circle cx={x} cy={y} r="12.5" fill={c} stroke="#0a0b11" stroke-width="2.5" />
+          <text x={x} y={Number(y) + 3.4} class="in">{letter(String(who))}</text>
+          <text x={x} y={Number(y) + 22} class="nm">{who}</text>
+        </g>
+      ))}
+    </svg>
+    <div class="note"><b>Grandma</b> is your father's mother</div>
+  </div>
+)}
+
+{name === 'story' && (
+  <div class="screen photo">
+    <div class="bars"><i class="on" /><i class="half" /><i /></div>
+    <div class="line"><i class="av" style="background:#4f46e5">E</i><span><b>Ethan</b><small>2h ago</small></span></div>
+    <svg viewBox="0 0 160 250" preserveAspectRatio="xMidYMax slice" class="hills">
+      <circle cx="108" cy="92" r="20" fill="#ffe3b3" />
+      <path d="M0 158 38 118 70 148 104 108 160 160V250H0Z" fill="#7a1f4d" />
+      <path d="M0 184 50 150 96 180 130 158 160 176V250H0Z" fill="#4a1338" />
+    </svg>
+    <p>Made it to the top!</p>
+  </div>
+)}
+
+{name === 'explore' && (
+  <div class="screen">
+    <div class="top"><b>Explore</b><i class="av me">Y</i></div>
+    <div class="chips"><i class="on">For you</i><i>Chill</i><i>Party</i><i>Focus</i></div>
+    <div class="head">Today's Hits</div>
+    {hits.map(([song, artist], i) => (
+      <div class="line">
+        <i class="cover" style={`background:${covers[i]}`} />
+        <span><b>{song}</b><small>{artist}</small></span>
+        <span class="end"><small>{i + 1}</small></span>
+      </div>
+    ))}
+  </div>
+)}
+
+{name === 'player' && (
+  <div class="screen now">
+    <div class="tabs3"><i class="on">Player</i><i>Lyrics</i><i>Song Info</i></div>
+    <svg viewBox="0 0 120 120" class="art">
+      <defs>
+        <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1e1b4b" /><stop offset=".6" stop-color="#9d3a5e" /><stop offset="1" stop-color="#f59e0b" />
+        </linearGradient>
+      </defs>
+      <rect width="120" height="120" fill="url(#dusk)" />
+      <path d="M0 92H120V120H0Z" fill="#150f22" />
+      <path d="M52 120 58 92H62L68 120Z" fill="#f59e0b" opacity=".35" />
+      {[[18, 40, 1], [38, 60, 0.7], [102, 40, 1], [82, 60, 0.7]].map(([x, y, s]) => (
+        <g>
+          <circle cx={x} cy={y} r={13 * s} fill="#ffd48a" opacity=".22" />
+          <circle cx={x} cy={y} r={4.5 * s} fill="#ffe7bd" />
+          <path d={`M${x} ${y + 4 * s}V96`} stroke="#150f22" stroke-width={2 * s} />
+        </g>
+      ))}
+    </svg>
+    <div class="song"><span><b>Streetlights</b><small>Nova Lane</small></span><svg viewBox="0 0 24 24"><path d="M12 20.5 4.2 12.9a5 5 0 0 1 7.1-7l.7.7.7-.7a5 5 0 0 1 7.1 7Z" fill="#fff" /></svg></div>
+    <div class="seek"><i /></div>
+    <div class="times"><small>1:24</small><small>3:20</small></div>
+    <div class="keys">
+      <svg viewBox="0 0 24 24"><path d="M19 5v14L9 12ZM5 5h2.4v14H5Z" /></svg>
+      <i><svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7ZM13.4 5H17v14h-3.6Z" /></svg></i>
+      <svg viewBox="0 0 24 24"><path d="M5 5v14l10-7ZM16.6 5H19v14h-2.4Z" /></svg>
+    </div>
+  </div>
+)}
+
+{name === 'part' && (
+  <div class="screen">
+    <div class="top"><b>Download</b></div>
+    <div class="seg"><i>Full song</i><i class="on">Part of it</i></div>
+    <div class="len">0:30</div>
+    <div class="wave">
+      {wave.map((h, i) => <i style={`height:${h}%`} class={i > 17 && i < 44 ? 'in' : undefined} />)}
+      <span class="box" /><span class="play" />
+    </div>
+    <div class="two"><i>Starts<b>1:02</b></i><i>Ends<b>1:32</b></i></div>
+    <div class="two"><i class="on">Fade in</i><i class="on">Fade out</i></div>
+    <div class="cta">Save this part</div>
+  </div>
+)}
+
+{name === 'ship-web' && (
+  <div class="web">
+    <div class="side">
+      <div class="top"><b>Chats</b></div>
+      {chats.slice(0, 5).map((c, i) => (
+        <div class:list={['line', i === 1 && 'sel']}>
+          <i class="av" style={`background:${c.c}`}>{letter(c.who)}</i>
+          <span><b>{c.who}</b><small>{c.text}</small></span>
+        </div>
+      ))}
+    </div>
+    <div class="talk">
+      <div class="line hd"><i class="av" style="background:#e25e00">O</i><span><b>Our family</b><small>8 people</small></span></div>
+      <p class="them">Photos from Sunday are up</p>
+      <p class="them pic"><span style={`background:${covers[4]}`} /><span style={`background:${covers[0]}`} /></p>
+      <p class="mine">Grandma looks so happy</p>
+      <p class="them">She asked for prints already</p>
+      <p class="mine">I'll bring them on Friday</p>
+    </div>
+  </div>
+)}
+
+{name === 'muso-web' && (
+  <div class="web music">
+    <div class="menu"><b>Muso</b>{['Home', 'Explore', 'Trending', 'Library', 'Rooms'].map((n) => <i class={n === 'Explore' ? 'on' : undefined}>{n}</i>)}</div>
+    <div class="main">
+      <div class="head">Today's Hits</div>
+      <div class="row">{hits.slice(0, 4).map(([song, artist], i) => <span><i style={`background:${covers[i]}`} /><b>{song}</b><small>{artist}</small></span>)}</div>
+      <div class="head">Popular worldwide</div>
+      <div class="row">{[4, 2, 0, 1].map((i) => <span><i style={`background:${covers[i]}`} /><b>{hits[i][0]}</b><small>{hits[i][1]}</small></span>)}</div>
+    </div>
+  </div>
+)}
+
+<style>
+  .screen,
+  .web {
+    height: 100%;
+    background: var(--app);
+    color: var(--app-ink);
+    line-height: 1.3;
+    overflow: hidden;
+  }
+  .screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    padding: 1.7em 0.95em 0.95em;
+  }
+  i,
+  em {
+    font-style: normal;
+  }
+  b {
+    font-weight: 700;
+  }
+  small {
+    font-size: 0.72em;
+    color: var(--app-mute);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top > b {
+    font-size: 1.35em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .av {
+    flex: none;
+    width: 2.1em;
+    height: 2.1em;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9em;
+  }
+  .av.me {
+    background: var(--app-3);
+    font-size: 0.72em;
+  }
+  .search {
+    border-radius: 0.8em;
+    background: var(--app-2);
+    padding: 0.55em 0.9em;
+    font-size: 0.78em;
+    color: var(--app-mute);
+  }
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+    min-width: 0;
+  }
+  .line > span {
+    min-width: 0;
+    flex: 1;
+  }
+  .line b,
+  .line small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .line b {
+    font-size: 0.86em;
+  }
+  .line > .end {
+    flex: none;
+    display: grid;
+    justify-items: end;
+    gap: 0.2em;
+  }
+  .end em {
+    min-width: 1.6em;
+    padding: 0 0.4em;
+    border-radius: 1em;
+    background: var(--accent);
+    color: #fff;
+    text-align: center;
+    font-size: 0.62em;
+    font-weight: 800;
+    line-height: 1.6;
+  }
+  .pill {
+    border-radius: 1em;
+    padding: 0.35em 0.8em;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7em;
+    font-weight: 800;
+  }
+  .tree {
+    width: 100%;
+  }
+  .tree text {
+    text-anchor: middle;
+    font-family: var(--font);
+    fill: #fff;
+  }
+  .tree .in {
+    font-size: 10px;
+    font-weight: 800;
+  }
+  .tree .nm {
+    font-size: 8px;
+    font-weight: 600;
+    fill: #c0c1cc;
+  }
+  .note {
+    margin-top: -1.6em;
+    border-radius: 0.8em;
+    background: var(--app-2);
+    border: 1px solid var(--app-line);
+    padding: 0.6em 0.8em;
+    font-size: 0.76em;
+    color: #c0c1cc;
+    text-align: center;
+  }
+  .photo {
+    background: linear-gradient(180deg, #f59e0b, #e0527a 55%, #7a1f4d);
+  }
+  .photo small {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .photo > :not(.hills) {
+    position: relative;
+    z-index: 1;
+  }
+  .hills {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .photo p {
+    margin-top: 9em;
+    align-self: center;
+    padding: 0.4em 0.8em;
+    border-radius: 0.7em;
+    background: rgba(10, 11, 17, 0.55);
+    font-size: 0.9em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .bars {
+    display: flex;
+    gap: 0.3em;
+  }
+  .bars i {
+    flex: 1;
+    height: 0.22em;
+    border-radius: 1em;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .bars .on {
+    background: #fff;
+  }
+  .bars .half {
+    background: linear-gradient(90deg, #fff 55%, rgba(255, 255, 255, 0.35) 55%);
+  }
+  .chips {
+    display: flex;
+    gap: 0.4em;
+    overflow: hidden;
+  }
+  .chips i,
+  .tabs3 i {
+    flex: none;
+    border-radius: 1.2em;
+    padding: 0.35em 0.85em;
+    background: var(--app-2);
+    font-size: 0.7em;
+    font-weight: 700;
+    color: #c0c1cc;
+  }
+  .chips .on,
+  .tabs3 .on {
+    background: #fff;
+    color: #0a0b11;
+  }
+  .head {
+    font-size: 0.95em;
+    font-weight: 800;
+  }
+  .cover {
+    flex: none;
+    width: 2.35em;
+    height: 2.35em;
+    border-radius: 0.5em;
+  }
+  .now {
+    background: linear-gradient(180deg, #5b2347, #1d1230 55%, #0a0b11);
+  }
+  .now small {
+    color: rgba(255, 255, 255, 0.65);
+  }
+  .tabs3 {
+    display: flex;
+    justify-content: center;
+    gap: 0.2em;
+  }
+  .tabs3 i {
+    background: none;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .art {
+    width: 100%;
+    border-radius: 1em;
+    box-shadow: 0 0.8em 1.8em rgba(0, 0, 0, 0.4);
+  }
+  .song {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.3em;
+  }
+  .song b {
+    display: block;
+    font-size: 1.2em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .song small {
+    font-size: 0.82em;
+  }
+  .song svg {
+    width: 1.5em;
+    height: 1.5em;
+  }
+  .seek {
+    height: 0.28em;
+    border-radius: 1em;
+    background: linear-gradient(90deg, #fff 42%, rgba(255, 255, 255, 0.25) 42%);
+    position: relative;
+  }
+  .seek i {
+    position: absolute;
+    left: 42%;
+    top: 50%;
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 50%;
+    background: #fff;
+    transform: translate(-50%, -50%);
+  }
+  .times {
+    display: flex;
+    justify-content: space-between;
+    margin-top: -0.4em;
+  }
+  .keys {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4em;
+    margin-top: -0.4em;
+  }
+  .keys svg {
+    width: 1.5em;
+    height: 1.5em;
+    fill: #fff;
+  }
+  .keys i {
+    width: 3em;
+    height: 3em;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+  }
+  .keys i svg {
+    fill: #0a0b11;
+  }
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25em;
+    padding: 0.25em;
+    border-radius: 0.9em;
+    background: var(--app-2);
+  }
+  .seg i {
+    border-radius: 0.8em;
+    padding: 0.5em 0;
+    text-align: center;
+    font-size: 0.76em;
+    font-weight: 700;
+    color: var(--app-mute);
+  }
+  .seg .on {
+    background: #2b2d3a;
+    color: #fff;
+  }
+  .len {
+    font-size: 1.2em;
+    font-weight: 800;
+  }
+  .wave {
+    position: relative;
+    height: 4.6em;
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    border-radius: 0.8em;
+    background: var(--app-2);
+    padding: 0 0.3em;
+    margin-bottom: 0.7em;
+  }
+  .wave i {
+    flex: 1;
+    border-radius: 1px;
+    background: #4a4b57;
+  }
+  .wave .in {
+    background: #fff;
+  }
+  .box {
+    position: absolute;
+    inset: 0 27% 0 26%;
+    border: 0.2em solid #fff;
+    border-inline-width: 0.55em;
+    border-radius: 0.6em;
+  }
+  .play {
+    position: absolute;
+    left: 45%;
+    top: 0;
+    height: 100%;
+    width: 0.16em;
+    background: var(--accent);
+  }
+  .play::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 0.15em);
+    width: 0.85em;
+    height: 0.85em;
+    background: var(--accent);
+    border-radius: 0 50% 50% 50%;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45em;
+  }
+  .two i {
+    border-radius: 0.8em;
+    background: var(--app-2);
+    padding: 0.55em 0;
+    text-align: center;
+    font-size: 0.72em;
+    color: var(--app-mute);
+    font-weight: 600;
+  }
+  .two b {
+    display: block;
+    color: #fff;
+    font-size: 1.2em;
+  }
+  .two .on {
+    color: #fff;
+    background: #2b2d3a;
+  }
+  .cta {
+    border-radius: 0.9em;
+    padding: 0.7em 0;
+    background: #fff;
+    color: #0a0b11;
+    text-align: center;
+    font-size: 0.8em;
+    font-weight: 800;
+  }
+
+  .web {
+    display: grid;
+    grid-template-columns: 13.5em 1fr;
+  }
+  .side {
+    border-right: 1px solid var(--app-line);
+    padding: 1em 0.5em;
+    display: grid;
+    gap: 0.25em;
+    align-content: start;
+    min-width: 0;
+  }
+  .side .top {
+    padding: 0 0.5em 0.4em;
+  }
+  .side .line {
+    padding: 0.4em 0.5em;
+    border-radius: 0.7em;
+  }
+  .side .sel {
+    background: var(--app-3);
+  }
+  .talk {
+    padding: 0.9em 1.1em;
+    display: grid;
+    gap: 0.5em;
+    align-content: start;
+    min-width: 0;
+  }
+  .hd {
+    padding-bottom: 0.6em;
+    border-bottom: 1px solid var(--app-line);
+    margin-bottom: 0.2em;
+  }
+  .talk p {
+    margin: 0;
+    max-width: 85%;
+    padding: 0.5em 0.85em;
+    border-radius: 1em;
+    font-size: 0.86em;
+  }
+  .talk .them {
+    justify-self: start;
+    background: var(--app-3);
+    border-bottom-left-radius: 0.3em;
+  }
+  .talk .mine {
+    justify-self: end;
+    background: var(--accent);
+    color: #fff;
+    border-bottom-right-radius: 0.3em;
+  }
+  .talk .pic {
+    display: flex;
+    gap: 0.3em;
+    padding: 0.3em;
+  }
+  .pic span {
+    width: 5.4em;
+    height: 4em;
+    border-radius: 0.7em;
+  }
+  .web.music {
+    grid-template-columns: 8.5em 1fr;
+  }
+  .menu {
+    border-right: 1px solid var(--app-line);
+    padding: 1.1em 0.6em;
+    display: grid;
+    gap: 0.2em;
+    align-content: start;
+  }
+  .menu b {
+    font-size: 1.15em;
+    font-weight: 800;
+    padding: 0 0.6em 0.5em;
+  }
+  .menu i {
+    padding: 0.45em 0.75em;
+    border-radius: 0.7em;
+    font-size: 0.84em;
+    font-weight: 600;
+    color: var(--app-mute);
+  }
+  .menu .on {
+    background: var(--app-3);
+    color: #fff;
+  }
+  .main {
+    padding: 1.1em;
+    display: grid;
+    gap: 0.7em;
+    align-content: start;
+    min-width: 0;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8em;
+    margin-bottom: 0.4em;
+  }
+  .row span {
+    min-width: 0;
+  }
+  .row i {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 0.7em;
+    margin-bottom: 0.4em;
+  }
+  .row b,
+  .row small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .row b {
+    font-size: 0.78em;
+  }
+</style>

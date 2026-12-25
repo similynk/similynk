@@ -1,36 +1,27 @@
 ---
-import { apkUrl, sizeMb, versions, webApps, type App } from '../data/site';
+import AppScreen from './AppScreen.astro';
+import Icon from './Icon.astro';
+import { apkUrl, sizeMb, versions, webApps } from '../data/site';
 
-const apps: App[] = ['Ship', 'Muso'];
-const icon = (app: App) => `/${app.toLowerCase()}-icon.svg`;
-
-// Drawn stand-ins for each app's screens until real screenshots replace them.
-const phoneShots: Record<App, { title: string; bg?: string; body: string }[]> = {
-  Ship: [
-    { title: 'Chats', body: 'rows-round' },
-    { title: 'Family', body: 'tree' },
-    { title: 'Stories', body: 'story' },
-    { title: 'Feed', body: 'feed' },
-  ],
-  Muso: [
-    { title: 'Trending', bg: 'linear-gradient(170deg,#2a1550,#030308 60%)', body: 'rows-cover' },
-    { title: 'Player', bg: 'linear-gradient(170deg,#7c2d12,#030308 65%)', body: 'player' },
-    { title: 'Library', body: 'rows-square' },
-    { title: 'Rooms', body: 'faces' },
-  ],
-};
-const webShots: Record<App, { path: string; on: number; body: string }[]> = {
-  Ship: [
-    { path: 'chats', on: 0, body: 'rows-round' },
-    { path: 'family', on: 1, body: 'tree' },
-  ],
-  Muso: [
-    { path: 'trending', on: 0, body: 'rows-cover' },
-    { path: 'rooms', on: 3, body: 'faces' },
-  ],
-};
-const colours = ['#be185d', '#4f46e5', '#0f766e', '#92400e'];
-const covers = ['#f59e0b,#be185d', '#0ea5e9,#4f46e5', '#22c55e,#0f766e'];
+const apps = [
+  {
+    app: 'Ship',
+    icon: '/ship-icon.svg',
+    line: 'Your family and friends, and nobody else.',
+    phones: ['chats', 'family', 'story'],
+    web: 'ship-web',
+    alt: 'Ship: chats, a family tree and stories',
+  },
+  {
+    app: 'Muso',
+    icon: '/muso-icon.svg',
+    line: 'All your music, free and without ads.',
+    phones: ['explore', 'player', 'part'],
+    web: 'muso-web',
+    alt: 'Muso: Explore, the player and downloading part of a song',
+  },
+] as const;
+const host = (url: string) => url.replace('https://', '');
 ---
 
 <section class="band alt" id="download">
@@ -41,77 +32,33 @@ const covers = ['#f59e0b,#be185d', '#0ea5e9,#4f46e5', '#22c55e,#0f766e'];
     </div>
 
     <div class="tabs" role="tablist" aria-label="Platform">
-      <button type="button" role="tab" id="tab-android" aria-selected="true" aria-controls="pane-android">Android</button>
-      <button type="button" role="tab" id="tab-web" aria-selected="false" aria-controls="pane-web" tabindex="-1">Web</button>
-      <button type="button" role="tab" id="tab-ios" aria-selected="false" aria-controls="pane-ios" tabindex="-1">iPhone</button>
+      <button type="button" role="tab" id="tab-android" aria-selected="true" aria-controls="pane-android"><Icon name="android" size={16} />Android</button>
+      <button type="button" role="tab" id="tab-web" aria-selected="false" aria-controls="pane-web" tabindex="-1"><Icon name="globe" size={16} />Web</button>
+      <button type="button" role="tab" id="tab-ios" aria-selected="false" aria-controls="pane-ios" tabindex="-1"><Icon name="apple" size={16} />iPhone</button>
     </div>
 
     <div role="tabpanel" id="pane-android" aria-labelledby="tab-android" class="grid">
       {
-        apps.map((app) => (
+        apps.map(({ app, icon, line, phones, alt }) => (
           <div class="card">
             <header>
-              <img src={icon(app)} alt="" width="44" height="44" />
+              <img src={icon} alt="" width="48" height="48" />
               <span>
                 <b>{app}</b>
-                <small>v{versions[app]} · {sizeMb[app]} MB · Android 7+</small>
+                <small>{line}</small>
               </span>
             </header>
-            <div class="shots" aria-label={`${app} on Android`}>
-              {phoneShots[app].map((s) => (
-                <div class="shot" style={s.bg ? `background:${s.bg}` : undefined}>
-                  <span class="ttl">{s.title}</span>
-                  {s.body.startsWith('rows') &&
-                    colours.slice(0, 4).map((c, i) => (
-                      <div class="mrow">
-                        <span
-                          class={`sq ${s.body === 'rows-round' ? 'round' : ''}`}
-                          style={`background:${s.body === 'rows-cover' ? `linear-gradient(135deg,${covers[i % 3]})` : c}`}
-                        />
-                        <span class="ln" />
-                      </div>
-                    ))}
-                  {s.body === 'tree' && (
-                    <svg viewBox="0 0 120 110" class="mini-tree">
-                      <path d="M40 22H80M60 22V46M30 46H90M30 46V70M90 46V70M60 46V70" fill="none" stroke="#5c5d68" stroke-width="1.5" />
-                      <path d="M60 46V70" stroke="#e25e00" stroke-width="2" />
-                      <circle cx="40" cy="22" r="9" fill="#4f46e5" />
-                      <circle cx="80" cy="22" r="9" fill="#be185d" />
-                      <circle cx="30" cy="80" r="9" fill="#0f766e" />
-                      <circle cx="60" cy="80" r="10" fill="#e25e00" />
-                      <circle cx="90" cy="80" r="9" fill="#92400e" />
-                    </svg>
-                  )}
-                  {s.body === 'story' && <div class="fill" style="background:linear-gradient(160deg,#f59e0b,#be185d 70%)" />}
-                  {s.body === 'feed' && (
-                    <>
-                      <div class="pic" style="background:linear-gradient(135deg,#0f766e,#1b6ca8)" />
-                      <span class="ln" />
-                      <span class="ln short" />
-                    </>
-                  )}
-                  {s.body === 'player' && (
-                    <>
-                      <div class="art" style="background:linear-gradient(135deg,#f59e0b,#be185d)" />
-                      <span class="ln" />
-                      <span class="ln progress" />
-                    </>
-                  )}
-                  {s.body === 'faces' && (
-                    <div class="faces">
-                      <i style="background:#0f766e">E</i>
-                      <i style="background:#be185d">C</i>
-                      <i style="background:#4f46e5">L</i>
-                    </div>
-                  )}
-                </div>
+            <div class="stage" role="img" aria-label={alt}>
+              {phones.map((name) => (
+                <div class="phone"><AppScreen name={name} /></div>
               ))}
             </div>
             <div class="get">
-              <a class="btn primary" href={apkUrl(app)}>Download {app}</a>
-              <small>
-                Older phone? <a href={apkUrl(app, 32)}>32-bit version</a>
-              </small>
+              <a class="btn primary" href={apkUrl(app)}><Icon name="android" size={17} />Download {app}</a>
+              <span>
+                <b>v{versions[app]} · {sizeMb[app]} MB · Android 7+</b>
+                <small>Older phone? <a href={apkUrl(app, 32)}>32-bit version</a></small>
+              </span>
             </div>
           </div>
         ))
@@ -120,69 +67,27 @@ const covers = ['#f59e0b,#be185d', '#0ea5e9,#4f46e5', '#22c55e,#0f766e'];
 
     <div role="tabpanel" id="pane-web" aria-labelledby="tab-web" class="grid" hidden>
       {
-        apps.map((app) => (
+        apps.map(({ app, icon, line, web }) => (
           <div class="card">
             <header>
-              <img src={icon(app)} alt="" width="44" height="44" />
+              <img src={icon} alt="" width="48" height="48" />
               <span>
-                <b>{app} on the web</b>
-                <small>{webApps[app].replace('https://', '')}</small>
+                <b>{app}</b>
+                <small>{line}</small>
               </span>
             </header>
-            <div class="shots" aria-label={`${app} on the web`}>
-              {webShots[app].map((s) => (
-                <div class="shot web">
-                  <div class="chrome">
-                    <i />
-                    <i />
-                    <i />
-                    <span>
-                      {webApps[app].replace('https://', '')}/{s.path}
-                    </span>
-                  </div>
-                  <div class="wbody">
-                    <div class="wside">
-                      {[0, 1, 2, 3].map((n) => (
-                        <i class={n === s.on ? 'on' : undefined} />
-                      ))}
-                    </div>
-                    <div class="wmain">
-                      {s.body.startsWith('rows') &&
-                        colours.slice(0, 3).map((c, i) => (
-                          <div class="mrow">
-                            <span
-                              class={`sq ${s.body === 'rows-round' ? 'round' : ''}`}
-                              style={`background:${s.body === 'rows-cover' ? `linear-gradient(135deg,${covers[i]})` : c}`}
-                            />
-                            <span class="ln" />
-                          </div>
-                        ))}
-                      {s.body === 'tree' && (
-                        <svg viewBox="0 0 120 70" class="mini-tree web-tree">
-                          <path d="M40 12H80M60 12V36M30 36H90M30 36V48M90 36V48" fill="none" stroke="#5c5d68" stroke-width="1.5" />
-                          <path d="M60 36V48" stroke="#e25e00" stroke-width="2" />
-                          <circle cx="40" cy="12" r="7" fill="#4f46e5" />
-                          <circle cx="80" cy="12" r="7" fill="#be185d" />
-                          <circle cx="30" cy="55" r="7" fill="#0f766e" />
-                          <circle cx="60" cy="55" r="8" fill="#e25e00" />
-                          <circle cx="90" cy="55" r="7" fill="#92400e" />
-                        </svg>
-                      )}
-                      {s.body === 'faces' && (
-                        <div class="faces center">
-                          <i style="background:#0f766e">E</i>
-                          <i style="background:#be185d">C</i>
-                          <i style="background:#4f46e5">L</i>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ))}
+            <div class="stage" role="img" aria-label={`${app} on the web`}>
+              <div class="window">
+                <div class="chrome"><i /><i /><i /><span>{host(webApps[app])}</span></div>
+                <AppScreen name={web} />
+              </div>
             </div>
             <div class="get">
-              <a class="btn primary" href={webApps[app]}>Open {app}</a>
-              <small>{app === 'Ship' ? 'Install it from your browser as an app.' : 'Works in any modern browser.'}</small>
+              <a class="btn primary" href={webApps[app]}><Icon name="globe" size={16} />Open {app}</a>
+              <span>
+                <b>{host(webApps[app])}</b>
+                <small>Works in any modern browser</small>
+              </span>
             </div>
           </div>
         ))
@@ -190,9 +95,23 @@ const covers = ['#f59e0b,#be185d', '#0ea5e9,#4f46e5', '#22c55e,#0f766e'];
     </div>
 
     <div role="tabpanel" id="pane-ios" aria-labelledby="tab-ios" hidden>
-      <div class="planned">
-        <b>iPhone apps are planned.</b>
-        <span>Until then, open Ship and Muso on the web and add them to your home screen.</span>
+      <div class="ios">
+        <div>
+          <h3>Add them to your Home Screen</h3>
+          <p>iPhone apps are planned. Until then, Ship and Muso work like apps from Safari.</p>
+        </div>
+        <ol>
+          <li><span>Open Ship or Muso in Safari</span></li>
+          <li><span>Tap the Share button</span></li>
+          <li><span>Choose <b>Add to Home Screen</b></span></li>
+        </ol>
+        <div class="opens">
+          {
+            apps.map(({ app, icon }) => (
+              <a class="btn outline" href={webApps[app]}><img src={icon} alt="" width="22" height="22" />Open {app}</a>
+            ))
+          }
+        </div>
       </div>
     </div>
 
@@ -214,13 +133,19 @@ const covers = ['#f59e0b,#be185d', '#0ea5e9,#4f46e5', '#22c55e,#0f766e'];
     margin-bottom: 28px;
   }
   .tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     border: 0;
     background: none;
-    padding: 9px 18px;
+    padding: 9px 16px;
     border-radius: 10px;
     font: 700 14.5px var(--font);
     color: var(--ink-2);
     cursor: pointer;
+  }
+  .tabs button:hover {
+    color: var(--ink);
   }
   .tabs button[aria-selected='true'] {
     background: var(--accent);
@@ -231,149 +156,91 @@ const covers = ['#f59e0b,#be185d', '#0ea5e9,#4f46e5', '#22c55e,#0f766e'];
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
   }
+  .grid[hidden] {
+    display: none;
+  }
   .card {
     border: 1px solid var(--line-2);
     border-radius: 22px;
     background: var(--panel);
     overflow: hidden;
-    display: grid;
     min-width: 0;
+    container-type: inline-size;
   }
   .card header {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 18px 20px;
+    gap: 14px;
+    padding: 20px;
   }
   .card header img {
-    border-radius: 12px;
+    border-radius: 13px;
   }
   .card header b {
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     display: block;
   }
   .card header small {
-    color: var(--ink-3);
-    font: 500 12px var(--mono);
+    color: var(--ink-2);
+    font-size: 14px;
   }
-  .shots {
-    display: flex;
-    gap: 12px;
-    padding: 4px 20px 20px;
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-  .shot {
-    flex: none;
-    width: 150px;
-    aspect-ratio: 9 / 19;
-    border-radius: 22px;
-    border: 5px solid #000;
-    background: var(--app);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    padding: 18px 9px 9px;
-    gap: 6px;
-    color: var(--app-ink);
-    font-size: 9.5px;
-  }
-  .shot.web {
-    width: 300px;
-    aspect-ratio: 16 / 10;
-    border-radius: 12px;
-    border: 1px solid var(--line-2);
-    padding: 0;
-  }
-  .ttl {
-    font-weight: 800;
-    font-size: 12px;
-  }
-  .mrow {
-    display: flex;
-    gap: 5px;
-    align-items: center;
-  }
-  .sq {
-    width: 18px;
-    height: 18px;
-    border-radius: 5px;
-    flex: none;
-  }
-  .sq.round {
-    border-radius: 50%;
-  }
-  .ln {
-    flex: 1;
-    display: block;
-    height: 6px;
-    border-radius: 3px;
-    background: #23242e;
-  }
-  .ln.short {
-    flex: none;
-    width: 60%;
-  }
-  .ln.progress {
-    flex: none;
-    width: 45%;
-    background: var(--accent);
-  }
-  .mini-tree {
-    width: 100%;
-  }
-  .web-tree {
-    width: 80%;
-    justify-self: center;
-  }
-  .fill {
-    flex: 1;
-    border-radius: 10px;
-  }
-  .pic {
-    height: 70px;
-    border-radius: 8px;
-  }
-  .art {
-    aspect-ratio: 1;
-    border-radius: 10px;
-  }
-  .faces {
+  /* The screens run past the bottom, so the stage crops them there. */
+  .stage {
+    --w: clamp(136px, 31cqw, 176px);
+    height: calc(var(--w) * 1.98);
+    padding-top: 26px;
     display: flex;
     justify-content: center;
-    margin-top: 6px;
+    align-items: flex-start;
+    gap: 3cqw;
+    overflow: hidden;
+    border-block: 1px solid var(--line-2);
+    background: var(--bg);
   }
-  .faces.center {
-    align-self: center;
+  .phone {
+    flex: none;
+    width: var(--w);
+    aspect-ratio: 9 / 19;
+    border-radius: 2em;
+    border: 0.42em solid #1b1c24;
+    outline: 1px solid var(--line-2);
+    background: var(--app);
+    overflow: hidden;
+    font-size: calc(var(--w) / 15.5);
+    box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.55);
   }
-  .faces i {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 2px solid var(--app);
-    margin-left: -7px;
-    display: grid;
-    place-items: center;
-    font-style: normal;
-    font-size: 10px;
-    font-weight: 800;
-    color: #fff;
+  .phone:not(:nth-child(2)) {
+    --w: clamp(120px, 27cqw, 154px);
+    margin-top: 30px;
   }
-  .faces i:first-child {
-    margin-left: 0;
+  .window {
+    flex: none;
+    width: calc(100% - 40px);
+    height: 120%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    outline: 1px solid var(--line-2);
+    background: var(--app);
+    overflow: hidden;
+    font-size: clamp(9px, 2.35cqw, 13px);
+    box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.55);
   }
   .chrome {
+    flex: none;
     display: flex;
     align-items: center;
     gap: 5px;
-    padding: 7px 9px;
+    padding: 8px 10px;
     background: #16171f;
     border-bottom: 1px solid var(--app-line);
   }
   .chrome i {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: #3a3b45;
   }
@@ -382,61 +249,88 @@ const covers = ['#f59e0b,#be185d', '#0ea5e9,#4f46e5', '#22c55e,#0f766e'];
     margin-left: 8px;
     background: #0d0e14;
     border-radius: 6px;
-    padding: 2px 8px;
-    font: 500 9px var(--mono);
+    padding: 2px 10px;
+    font: 500 10.5px var(--mono);
     color: var(--app-mute);
-  }
-  .wbody {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 70px 1fr;
-    min-height: 0;
-  }
-  .wside {
-    border-right: 1px solid var(--app-line);
-    padding: 8px;
-    display: grid;
-    gap: 5px;
-    align-content: start;
-  }
-  .wside i {
-    height: 7px;
-    border-radius: 4px;
-    background: #23242e;
-    display: block;
-  }
-  .wside i.on {
-    background: var(--accent);
-  }
-  .wmain {
-    padding: 8px;
-    display: grid;
-    gap: 5px;
-    align-content: start;
-    min-width: 0;
   }
   .get {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    padding: 0 20px 20px;
+    gap: 12px 16px;
+    padding: 18px 20px;
     align-items: center;
+  }
+  .get span {
+    line-height: 1.45;
+  }
+  .get b {
+    display: block;
+    font: 500 12px var(--mono);
+    color: var(--ink-2);
   }
   .get small {
     color: var(--ink-3);
     font-size: 12.5px;
   }
-  .planned {
-    border: 1px dashed var(--line-2);
-    border-radius: 22px;
-    padding: 40px 24px;
-    text-align: center;
-    color: var(--ink-2);
-    display: grid;
-    gap: 4px;
-  }
-  .planned b {
+  .get small a:hover {
     color: var(--ink);
+  }
+  .ios {
+    border: 1px solid var(--line-2);
+    border-radius: 22px;
+    background: var(--panel);
+    padding: 28px;
+    display: grid;
+    gap: 22px;
+  }
+  .ios h3 {
+    font-size: 22px;
+  }
+  .ios p {
+    margin-top: 6px;
+    color: var(--ink-2);
+  }
+  .ios ol {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ios li {
+    counter-increment: step;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .ios li::before {
+    content: counter(step);
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--accent-wash);
+    color: var(--accent-ink);
+    font-weight: 800;
+    font-size: 13.5px;
+  }
+  .opens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .opens img {
+    border-radius: 6px;
   }
   .all {
     display: inline-block;
@@ -446,12 +340,35 @@ const covers = ['#f59e0b,#be185d', '#0ea5e9,#4f46e5', '#22c55e,#0f766e'];
     color: var(--ink-2);
     text-decoration: none;
   }
+  #pane-android[hidden] ~ .all {
+    display: none;
+  }
   .all:hover {
     color: var(--ink);
   }
   @media (max-width: 960px) {
-    .grid {
+    .grid,
+    .ios ol {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* On phones the middle screen stays whole and the others run off the sides. */
+  @container (max-width: 430px) {
+    .stage {
+      --w: 47cqw;
+      height: calc(var(--w) * 2.04);
+    }
+    .phone:not(:nth-child(2)) {
+      --w: 41cqw;
+    }
+    .stage:has(.window) {
+      height: 68cqw;
+    }
+    .window {
+      font-size: 9px;
+    }
+    .get .btn {
+      width: 100%;
     }
   }
 </style>
