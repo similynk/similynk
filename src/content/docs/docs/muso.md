@@ -35,7 +35,7 @@ Every song is free in Muso, for everyone. Muso Pro adds extras and pays for runn
 | Family of 3 | ₹1,699 a year |
 | Family of 5 | ₹2,699 a year |
 
-**What you get:** every colour plus one of your own; a coloured ring, the Pro badge and a profile link of your own; 4 more lyrics looks, one of them animated (and lyrics on your lock screen in the app); stats for 3 months, 6 months and a year; milestones; 3 streak freezes a month; taste match and mixes from your family and circles; private rooms, up to 250 people, 5 co-hosts and 24 hours, scheduled rooms and reactions; collaborative playlists; saved queues; merging playlists; downloading a part of a song (in the app); and importing from Spotify, JioSaavn, Apple Music and YouTube Music.
+**What you get:** every colour plus one of your own; a coloured ring, the Pro badge and a profile link of your own; 4 more lyrics looks, one of them animated (and lyrics on your lock screen in the app); stats for 3 months, 6 months and a year; milestones; 3 streak freezes a month; taste match and mixes from your family and circles; private rooms, up to 250 people, 5 co-hosts and 24 hours, scheduled rooms and reactions; collaborative playlists; saved queues; merging playlists; downloading a part of a song (in the app); and importing from YouTube Music, JioSaavn, Spotify, Gaana and Apple Music.
 
 ### Paying
 

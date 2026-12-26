@@ -49,7 +49,7 @@ Your posts, profile details and connections follow the visibility you choose. Ch
 - **Google** provides Google sign-in.
 - **YouTube** supplies the music in Muso. When you play a song, it is requested from YouTube.
 - **LRCLIB** supplies song lyrics. Muso sends it the song's title and artist, nothing about you.
-- **Spotify, JioSaavn, Apple Music and YouTube Music**: when you import a playlist, our server reads the public playlist from the link you paste. Nothing about you is sent.
+- **YouTube Music, JioSaavn, Spotify, Gaana and Apple Music**: when you paste a song link or import a playlist, our server reads that public song or playlist. Nothing about you is sent.
 - **OpenStreetMap** draws the map for a location shared in a chat. Tapping it opens Google Maps.
 
 These providers only process data to run the service for us.

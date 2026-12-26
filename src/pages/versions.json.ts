@@ -1,8 +1,9 @@
-import { apkUrl, minVersions, versions, type App } from '../data/site';
+import { apkUrl, sizeMb, updateNews, versions, type App } from '../data/site';
 
 const entry = (app: App) => ({
   version: versions[app],
-  min_version: minVersions[app],
+  size_mb: sizeMb[app],
+  news: updateNews[app],
   apk: apkUrl(app),
   apk32: apkUrl(app, 32),
 });
