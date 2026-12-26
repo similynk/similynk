@@ -1,5 +1,6 @@
 ---
 import AppScreen from './AppScreen.astro';
+import GrainScreen from './GrainScreen.astro';
 import Icon from './Icon.astro';
 import { apkUrl, sizeMb, versions, webApps } from '../data/site';
 
@@ -21,14 +22,32 @@ const apps = [
     alt: 'Muso: Explore, the player and downloading part of a song',
   },
 ] as const;
+const soon = [
+  {
+    app: 'GrainPause',
+    icon: '/grainpause-icon.svg',
+    line: 'Film looks, collages and swipe posts.',
+    phones: ['looks', 'home', 'swipe'],
+    alt: 'GrainPause: film looks, the home page and a swipe post',
+    note: 'Editing needs no account',
+  },
+  {
+    app: 'GrainPlay',
+    icon: '/grainplay-icon.svg',
+    line: 'Clips, music and captions, kept simple.',
+    phones: ['cut', 'home', 'captions'],
+    alt: 'GrainPlay: cutting clips, the home page and captions',
+    note: 'After GrainPause',
+  },
+] as const;
 const host = (url: string) => url.replace('https://', '');
 ---
 
 <section class="band alt" id="download">
   <div class="wrap">
     <div class="kicker">
-      <h2>Get Ship and Muso.</h2>
-      <p>One Similynk account signs you in to both, on your phone and on the web.</p>
+      <h2>Get the apps.</h2>
+      <p>One Similynk account signs you in to all of them, on your phone and on the web. GrainPause and GrainPlay are coming soon.</p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Platform">
@@ -63,6 +82,31 @@ const host = (url: string) => url.replace('https://', '');
           </div>
         ))
       }
+      {
+        soon.map(({ app, icon, line, phones, alt, note }) => (
+          <div class="card">
+            <header>
+              <img src={icon} alt="" width="48" height="48" />
+              <span>
+                <b>{app}</b>
+                <small>{line}</small>
+              </span>
+            </header>
+            <div class="stage" role="img" aria-label={alt}>
+              {phones.map((name) => (
+                <div class="phone"><GrainScreen app={app} name={name} /></div>
+              ))}
+            </div>
+            <div class="get">
+              <button type="button" class="btn soon" disabled><Icon name="android" size={17} />Coming soon</button>
+              <span>
+                <b>For Android</b>
+                <small>{note}</small>
+              </span>
+            </div>
+          </div>
+        ))
+      }
     </div>
 
     <div role="tabpanel" id="pane-web" aria-labelledby="tab-web" class="grid" hidden>
@@ -87,6 +131,32 @@ const host = (url: string) => url.replace('https://', '');
               <span>
                 <b>{host(webApps[app])}</b>
                 <small>Works in any modern browser</small>
+              </span>
+            </div>
+          </div>
+        ))
+      }
+      {
+        soon.map(({ app, icon, line, note }) => (
+          <div class="card">
+            <header>
+              <img src={icon} alt="" width="48" height="48" />
+              <span>
+                <b>{app}</b>
+                <small>{line}</small>
+              </span>
+            </header>
+            <div class="stage" role="img" aria-label={`${app} on the web`}>
+              <div class="window">
+                <div class="chrome"><i /><i /><i /><span>{app.toLowerCase()}.similynk.com</span></div>
+                <GrainScreen app={app} name="web" />
+              </div>
+            </div>
+            <div class="get">
+              <button type="button" class="btn soon" disabled><Icon name="globe" size={16} />Coming soon</button>
+              <span>
+                <b>For the web</b>
+                <small>{note}</small>
               </span>
             </div>
           </div>

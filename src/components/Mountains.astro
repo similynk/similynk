@@ -1,0 +1,127 @@
+---
+// The mountains on GrainPlay's home, passing from right to left without an end.
+// Every strip repeats exactly and has its own speed. Sizes are in em: 1em is 1/15.5 of a phone.
+const strips = [0, 1, 2, 3, 4, 5];
+---
+
+<div class="land" aria-hidden="true">
+  <i class="sky" /><i class="sun" /><i class="r clouds" />
+  {strips.map((n) => <i class={`r r${n}`} />)}
+  <i class="glow" />
+  <i class="lake">
+    <i class="flip">
+      <i class="sky" /><i class="sun" />
+      {strips.slice(2).map((n) => <i class={`r r${n}`} />)}
+    </i>
+    <i class="deep" /><i class="water" />
+  </i>
+</div>
+
+<style>
+  .land,
+  .land i {
+    position: absolute;
+    display: block;
+  }
+  .land {
+    inset: 0;
+    overflow: hidden;
+    background: #121a2b;
+  }
+  .land i {
+    left: 0;
+    right: 0;
+  }
+  .land .r {
+    right: auto;
+    width: calc(100% + 62em);
+    background-repeat: repeat-x;
+    background-size: 62em 100%;
+    animation: pass linear infinite;
+  }
+  .sky,
+  .sun,
+  .glow {
+    top: 0;
+    height: 14.56em;
+  }
+  .sky {
+    background: linear-gradient(#4a5782, #a583a4 45%, #f1a989 75%, #ffd7a3);
+  }
+  .sun {
+    background: radial-gradient(circle at 68% 6.4em, #fff7e0 0 0.6em, rgba(255, 236, 214, 0.6) 0.7em, rgba(255, 196, 158, 0.42) 2em, rgba(255, 178, 150, 0.16) 4.8em, transparent 9.2em);
+  }
+  .glow {
+    background: radial-gradient(circle at 68% 6.6em, rgba(255, 196, 158, 0.46), rgba(255, 178, 150, 0.2) 3.6em, transparent 10em);
+  }
+  .clouds {
+    top: 0;
+    height: 14.56em;
+    background-image: url(/grain/clouds.webp);
+    animation-duration: 520s !important;
+  }
+  .r0 {
+    top: 5.24em;
+    height: 9.32em;
+    background-image: url(/grain/r0.webp);
+    animation-duration: 312s !important;
+  }
+  .r1 {
+    top: 6.78em;
+    height: 7.78em;
+    background-image: url(/grain/r1.webp);
+    animation-duration: 195s !important;
+  }
+  .r2 {
+    top: 8.3em;
+    height: 6.26em;
+    background-image: url(/grain/r2.webp);
+    animation-duration: 130s !important;
+  }
+  .r3 {
+    top: 9.12em;
+    height: 5.44em;
+    background-image: url(/grain/r3.webp);
+    animation-duration: 87s !important;
+  }
+  .r4 {
+    top: 10.62em;
+    height: 3.94em;
+    background-image: url(/grain/r4.webp);
+    animation-duration: 58s !important;
+  }
+  .r5 {
+    top: 11.94em;
+    height: 2.62em;
+    background-image: url(/grain/r5.webp);
+    animation-duration: 39s !important;
+  }
+  .lake {
+    top: 14.5em;
+    height: 6.3em;
+    overflow: hidden;
+  }
+  .flip {
+    top: -0.1em;
+    height: 14.56em;
+    transform: scaleY(-1);
+  }
+  .deep {
+    inset: 0;
+    background: linear-gradient(rgba(40, 40, 80, 0.3), rgba(40, 40, 82, 0.62));
+  }
+  .water {
+    inset: 0;
+    background: url(/grain/ripple.webp) 0 0 / 62em 6.24em;
+  }
+  @keyframes pass {
+    to {
+      transform: translateX(-62em);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .land .r {
+      animation: none;
+    }
+  }
+</style>

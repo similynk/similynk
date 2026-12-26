@@ -1,0 +1,110 @@
+---
+// The changing word in "Make it look like …" and "Make it live like …": each moves in its own way.
+const words = ['a movie', 'neon', 'fire', 'rain', 'gold', 'Diwali'];
+---
+
+<span class="words">
+  {words.map((w, i) => <span class={w.split(' ').at(-1)!.toLowerCase()} style={`--at:${i * 3}s`}>{w}</span>)}
+</span>
+
+<style>
+  .words {
+    display: inline-grid;
+    vertical-align: top;
+  }
+  .words > span {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    opacity: 0;
+    transform-origin: 0 80%;
+    animation: 18s linear var(--at) infinite both;
+  }
+  .words .movie {
+    animation-name: movie;
+  }
+  .words .neon {
+    color: #ff8ae2;
+    text-shadow: 0 0 0.3em #ff2fc4, 0 0 0.9em #ff2fc4;
+    animation-name: neon;
+  }
+  .words .fire {
+    color: #ffc04d;
+    text-shadow: 0 -0.08em 0.22em #ff7a00, 0 -0.2em 0.6em #ff3d00;
+    animation-name: fire;
+  }
+  .words .rain {
+    color: #c9ebff;
+    animation-name: rain;
+  }
+  .words .gold {
+    background: linear-gradient(100deg, #ffe3b0 20%, #ffb347 40%, #fff 50%, #ffb347 60%, #ffe3b0 80%) 0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    animation-name: gold;
+  }
+  .words .diwali {
+    color: #ffe08a;
+    text-shadow: 0 0 0.35em #ff9d2e, 0 0 1em #ff6a00;
+    animation-name: diwali;
+  }
+  @keyframes movie {
+    0% { opacity: 0; letter-spacing: 0.35em; filter: blur(3px); }
+    5% { opacity: 1; letter-spacing: 0; filter: none; }
+    14.5% { opacity: 1; }
+    16.6%, 100% { opacity: 0; }
+  }
+  @keyframes neon {
+    0%, 1% { opacity: 0; }
+    1.2%, 1.8% { opacity: 1; }
+    2%, 2.8% { opacity: 0.2; }
+    3%, 9% { opacity: 1; }
+    9.2%, 9.6% { opacity: 0.4; }
+    9.8%, 14.5% { opacity: 1; }
+    16.6%, 100% { opacity: 0; }
+  }
+  @keyframes fire {
+    0% { opacity: 0; transform: scaleY(0.2); }
+    2% { opacity: 1; transform: scaleY(1.15) skewX(-4deg); }
+    4% { transform: scaleY(0.96) skewX(3deg); }
+    6% { transform: scaleY(1.1) skewX(-3deg); }
+    8% { transform: scaleY(0.98) skewX(2deg); }
+    10% { transform: scaleY(1.08) skewX(-2deg); }
+    12% { transform: scaleY(0.98) skewX(2deg); }
+    14.5% { opacity: 1; transform: none; }
+    16.6%, 100% { opacity: 0; transform: scaleY(0.6); }
+  }
+  @keyframes rain {
+    0% { opacity: 0; transform: translateY(-0.9em); }
+    2.4% { opacity: 1; transform: none; }
+    3.2% { transform: translateY(-0.14em); }
+    4% { transform: none; }
+    14% { opacity: 1; transform: none; }
+    16.6%, 100% { opacity: 0; transform: translateY(0.6em); }
+  }
+  @keyframes gold {
+    0% { opacity: 0; background-position: 100% 0; }
+    2% { opacity: 1; }
+    14.5% { opacity: 1; background-position: 0 0; }
+    16.6%, 100% { opacity: 0; }
+  }
+  @keyframes diwali {
+    0% { opacity: 0; transform: scale(0.5); }
+    2.4% { opacity: 1; transform: scale(1.1); }
+    4% { transform: none; filter: brightness(1); }
+    7% { filter: brightness(1.35); }
+    10% { filter: brightness(0.95); }
+    13% { filter: brightness(1.3); }
+    14.5% { opacity: 1; }
+    16.6%, 100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .words > span {
+      animation: none;
+    }
+    .words .movie {
+      opacity: 1;
+    }
+  }
+</style>

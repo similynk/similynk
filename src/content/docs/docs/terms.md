@@ -1,11 +1,11 @@
 ---
 title: Terms of service
-description: The rules for using Ship, Muso and the Similynk websites.
+description: The rules for using Ship, Muso, GrainPause and the Similynk websites.
 ---
 
-_Last updated: 20 December 2026_
+_Last updated: 26 December 2026_
 
-These terms cover **Ship** and **Muso**: the Android apps and the websites at ship.similynk.com, muso.similynk.com and www.similynk.com. By using them you agree to these terms and to our [Privacy policy](/docs/privacy/).
+These terms cover **Ship**, **Muso** and **GrainPause**: the Android apps and the websites at ship.similynk.com, muso.similynk.com, grainpause.similynk.com and www.similynk.com. By using them you agree to these terms and to our [Privacy policy](/docs/privacy/).
 
 ## Who can use Similynk
 
@@ -13,7 +13,7 @@ You need to be at least 13 years old. If you are under the age of majority where
 
 ## Your account
 
-One Similynk account works in Ship and Muso. Keep your sign-in details to yourself, and tell us at **hello@similynk.com** if you think someone else is using your account. You can delete your account at any time; see [Delete your account](/docs/delete-account/).
+One Similynk account works in Ship, Muso and GrainPause. Keep your sign-in details to yourself, and tell us at **hello@similynk.com** if you think someone else is using your account. You can delete your account at any time; see [Delete your account](/docs/delete-account/).
 
 ## What you share
 

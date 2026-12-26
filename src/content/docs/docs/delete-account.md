@@ -1,13 +1,13 @@
 ---
 title: Delete your account
-description: How to delete your Similynk account and everything in it, from Ship or Muso.
+description: How to delete your Similynk account and everything in it, from Ship, Muso or GrainPause.
 ---
 
-Your Similynk account is shared by Ship and Muso, so deleting it removes it from both.
+Your Similynk account is shared by Ship, Muso and GrainPause, so deleting it removes it from all of them.
 
 ## In the app or on the web
 
-1. Open **Ship** or **Muso** and sign in.
+1. Open **Ship**, **Muso** or **GrainPause** and sign in.
 2. Tap your **picture** at the top to open your page.
 3. Scroll to the bottom and choose **Delete account**.
 4. Confirm. It happens straight away.
@@ -24,6 +24,8 @@ Everything linked to your account, permanently:
 - your family links and circles
 - your Muso library, playlists, history and streak
 - your sign-in details
+
+Photos and projects in GrainPause are only on your device, not in your account. Delete those in the app.
 
 Messages you sent stay deleted for everyone. Deleted data may remain in our provider's backups for a short time before it is overwritten.
 

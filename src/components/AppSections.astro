@@ -1,5 +1,9 @@
 ---
 // One section per app, each with small pictures of the app in its own (always dark) colours.
+import Mountains from './Mountains.astro';
+import Words from './Words.astro';
+
+const sound = Array.from({ length: 44 }, (_, i) => Math.round((0.35 + 0.65 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.31))) * 100));
 ---
 
 <section class="band" id="ship">
@@ -102,6 +106,92 @@
   </div>
 </section>
 
+<section class="band" id="grainpause">
+  <div class="wrap">
+    <div class="kicker">
+      <span class="eyebrow"><img src="/grainpause-icon.svg" alt="" width="26" height="26" />GrainPause<em>Coming soon</em></span>
+      <h2>Photos that feel like a memory.</h2>
+      <p>Edit a photo, give it a film look, put several together or make a swipe post. The photos you edit are never uploaded.</p>
+    </div>
+    <div class="tiles four">
+      <article class="tile">
+        <div class="vig full" aria-hidden="true">
+          <img class="fill" src="/grain/lake.webp" alt="" loading="lazy" />
+          <div class="like">Make it look<br />like <Words /></div>
+        </div>
+        <h3>Say how it should feel</h3>
+        <p>Fire, neon, rain, Diwali: pick a word and your photo changes in one tap.</p>
+      </article>
+      <article class="tile">
+        <div class="vig full" aria-hidden="true">
+          <img class="fill plain" src="/grain/hiker.webp" alt="" loading="lazy" />
+          <img class="fill film" src="/grain/hiker.webp" alt="" loading="lazy" />
+          <span class="split" />
+        </div>
+        <h3>Film looks</h3>
+        <p>Film colour, grain, glow and dust. Save your own look and use it again.</p>
+      </article>
+      <article class="tile">
+        <div class="vig full" aria-hidden="true">
+          <img class="fill" src="/grain/forest.webp" alt="" loading="lazy" />
+          <img class="shot" style="left:9%;top:16%;width:35%;rotate:-4deg" src="/grain/sea.webp" alt="" loading="lazy" />
+          <img class="shot" style="left:55%;top:24%;width:35%;rotate:5deg" src="/grain/hiker.webp" alt="" loading="lazy" />
+          <span class="fold" style="left:33.3%" /><span class="fold" style="left:66.6%" />
+        </div>
+        <h3>Swipe posts</h3>
+        <p>One picture that carries on from slide to slide, or across your whole profile.</p>
+      </article>
+      <article class="tile">
+        <div class="vig full" aria-hidden="true">
+          <div class="grid3">{['hero', 'robot', 'cat'].map((p) => <img src={`/grain/${p}.webp`} alt="" loading="lazy" />)}</div>
+        </div>
+        <h3>Templates and collages</h3>
+        <p>For 1 to 10 photos. Move things around until it feels right.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="grainplay">
+  <div class="wrap">
+    <div class="kicker">
+      <span class="eyebrow"><img src="/grainplay-icon.svg" alt="" width="26" height="26" />GrainPlay<em>Coming soon</em></span>
+      <h2>Videos, without the hard part.</h2>
+      <p>Put clips together, add music, captions and a film look, then save. It comes after GrainPause.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile">
+        <div class="vig full" aria-hidden="true">
+          <Mountains />
+          <div class="like">Make it live<br />like <Words /></div>
+        </div>
+        <h3>The same film looks</h3>
+        <p>A look you make in GrainPause will work on your videos too.</p>
+      </article>
+      <article class="tile">
+        <div class="vig" aria-hidden="true">
+          <div class="track">
+            <div class="clips">{['lake', 'lake', 'hiker', 'sea', 'sea', 'dunes'].map((p) => <img src={`/grain/${p}.webp`} alt="" loading="lazy" />)}</div>
+            <div class="title">two days away</div>
+            <div class="sound">{sound.map((h) => <i style={`height:${h}%`} />)}</div>
+            <span class="now" />
+          </div>
+        </div>
+        <h3>One easy line</h3>
+        <p>Your clips, words and music sit under each other. Trim, split and change the speed.</p>
+      </article>
+      <article class="tile">
+        <div class="vig full" aria-hidden="true">
+          <img class="fill" src="/grain/hiker.webp" alt="" loading="lazy" />
+          <div class="said">Wait for <b>the view</b></div>
+        </div>
+        <h3>Captions by themselves</h3>
+        <p>GrainPlay will listen to your video and write the words for you.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <style>
   .kicker {
     margin-bottom: 44px;
@@ -117,6 +207,16 @@
   }
   .eyebrow img {
     border-radius: 8px;
+  }
+  .eyebrow em {
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    background: var(--panel);
+    color: var(--ink-2);
+    font-size: 10.5px;
+    font-style: normal;
+    line-height: 1.3;
   }
   .tiles {
     display: grid;
@@ -327,6 +427,152 @@
   }
   .room b {
     font-size: 12.5px;
+  }
+  /* Pictures that fill the whole box. */
+  .vig.full {
+    position: relative;
+    height: 172px;
+    padding: 0;
+    overflow: hidden;
+  }
+  .tile .vig {
+    min-height: 172px;
+  }
+  .fill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .fill.plain {
+    filter: saturate(0.35) contrast(0.85) brightness(1.1);
+  }
+  .fill.film {
+    clip-path: inset(0 0 0 50%);
+    filter: sepia(0.28) saturate(1.45) contrast(1.08);
+  }
+  .split {
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+  }
+  .split::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  .like {
+    position: relative;
+    padding: 0 18px;
+    font-size: 25px;
+    white-space: nowrap;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+  }
+  .shot {
+    position: absolute;
+    border: 4px solid #fff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+  .fold {
+    position: absolute;
+    inset: 0 auto;
+    border-left: 1.5px dashed rgba(255, 255, 255, 0.9);
+  }
+  .grid3 {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 5px;
+    padding: 5px;
+    background: #f6f5f2;
+  }
+  .grid3 img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 9px;
+  }
+  .grid3 img:first-child {
+    grid-row: span 2;
+  }
+  .track {
+    position: relative;
+    display: grid;
+    gap: 6px;
+  }
+  .clips {
+    display: flex;
+    gap: 1px;
+    height: 48px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .clips img {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+  .title {
+    justify-self: start;
+    margin-left: 12%;
+    padding: 4px 26px 4px 10px;
+    border-radius: 7px;
+    background: #4f46e5;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .sound {
+    display: flex;
+    align-items: center;
+    gap: 1.5px;
+    height: 30px;
+    padding: 4px 7px;
+    border-radius: 8px;
+    background: #0f3d38;
+  }
+  .sound i {
+    flex: 1;
+    border-radius: 1px;
+    background: #2dd4bf;
+  }
+  .now {
+    position: absolute;
+    inset: -6px auto -6px 42%;
+    width: 2.5px;
+    border-radius: 2px;
+    background: #fff;
+  }
+  .said {
+    position: absolute;
+    inset: auto 0 16px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 1px 8px #000;
+  }
+  .said b {
+    color: #ffd84d;
   }
   @media (max-width: 960px) {
     .tiles,

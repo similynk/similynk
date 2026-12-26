@@ -168,6 +168,14 @@ p {
   border-color: var(--ink-3);
 }
 
+.btn.soon {
+  border-color: var(--line-2);
+  color: var(--ink-2);
+  background: var(--bg-2);
+  cursor: default;
+  transform: none;
+}
+
 .btn.sm {
   height: 34px;
   padding: 0 14px;

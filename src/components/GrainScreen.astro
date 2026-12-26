@@ -1,0 +1,508 @@
+---
+// Small pictures of GrainPause and GrainPlay. Like AppScreen, every size is in em.
+import Mountains from './Mountains.astro';
+import ToolIcon from './ToolIcon.astro';
+import Words from './Words.astro';
+
+interface Props {
+  app: 'GrainPause' | 'GrainPlay';
+  name: 'home' | 'looks' | 'swipe' | 'cut' | 'captions' | 'web';
+}
+const { app, name } = Astro.props;
+const video = app === 'GrainPlay';
+
+const pic = (n: string) => `/grain/${n}.webp`;
+const tools = video
+  ? ([['trim', 'Trim'], ['captions', 'Captions'], ['music', 'Music'], ['speed', 'Speed'], ['looks', 'Film looks'], ['text', 'Text'], ['photos', 'Photos to video'], ['all', 'All tools']] as const)
+  : ([['looks', 'Film looks'], ['crop', 'Crop'], ['light', 'Light'], ['text', 'Text'], ['collage', 'Collage'], ['swipe', 'Swipe post'], ['fix', 'Spot fix'], ['all', 'All tools']] as const);
+const projects = video ? ['sea', 'forest', 'robot', 'blue'] : ['cat', 'dunes', 'hiker', 'sea'];
+const looks = [
+  ['Amber', 'sepia(.45) saturate(1.3)'],
+  ['Dusk', 'saturate(1.15) hue-rotate(-12deg)'],
+  ['Faded', 'contrast(.75) brightness(1.15) saturate(.7)'],
+  ['Night', 'brightness(.65) hue-rotate(18deg)'],
+];
+const captions = [
+  ['0:01', 'We left before sunrise'],
+  ['0:03', 'Wait for the view'],
+  ['0:06', 'Worth every step'],
+];
+const sound = Array.from({ length: 40 }, (_, i) => Math.round((0.35 + 0.65 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.31))) * 100));
+---
+
+{(name === 'home' || name === 'web') && (
+  <div class:list={['screen', name]}>
+    <div class="sight">{video ? <Mountains /> : <img src={pic('lake')} alt="" loading="lazy" />}</div>
+    <div class="bar"><img src={`/${app.toLowerCase()}-icon.svg`} alt="" /><b>{app}</b><i class="av">Y</i></div>
+    <div class="first">
+      <p class="line">Make it {video ? 'live' : 'look'}<br />like <Words /></p>
+      <div class="tools">{tools.map(([icon, label]) => <span><i><ToolIcon name={icon} /></i><small>{label}</small></span>)}</div>
+    </div>
+    <b class="head">Projects</b>
+    <div class="cards">{projects.map((p) => <img src={pic(p)} alt="" loading="lazy" />)}</div>
+    <span class="new"><ToolIcon name="plus" />New</span>
+  </div>
+)}
+
+{name === 'looks' && (
+  <div class="screen">
+    <div class="edit"><small>Cancel</small><b>Film looks</b><i class="save">Save</i></div>
+    <img class="photo" src={pic('hiker')} alt="" loading="lazy" />
+    <div class="slide"><small>Dusk</small><i /><small>80</small></div>
+    <div class="thumbs">
+      {looks.map(([label, filter]) => (
+        <span class={label === 'Dusk' ? 'on' : undefined}><img src={pic('hiker')} alt="" loading="lazy" style={`filter:${filter}`} /><small>{label}</small></span>
+      ))}
+    </div>
+  </div>
+)}
+
+{name === 'swipe' && (
+  <div class="screen">
+    <div class="edit"><small>Back</small><b>Swipe post</b><i class="save">Save</i></div>
+    <div class="post">
+      <img class="wide" src={pic('forest')} alt="" loading="lazy" />
+      <img style="left:7%;top:12%;width:44%;rotate:-4deg" src={pic('hiker')} alt="" loading="lazy" />
+      <img style="left:58%;top:40%;width:38%;rotate:5deg" src={pic('sea')} alt="" loading="lazy" />
+      <b>two days<br />away</b>
+      <i class="cut" />
+    </div>
+    <div class="slides">{[1, 2, 3, 4].map((n) => <span class={n < 3 ? 'on' : undefined}>{n}</span>)}</div>
+    <div class="row"><span><ToolIcon name="plus" />Photo</span><span><ToolIcon name="text" />Text</span></div>
+  </div>
+)}
+
+{name === 'cut' && (
+  <div class="screen">
+    <div class="edit"><small>Back</small><b>0:04 / 0:12</b><i class="save">Save</i></div>
+    <div class="play"><Mountains /><i><ToolIcon name="play" /></i></div>
+    <div class="time">
+      <div class="clips">{['lake', 'lake', 'hiker', 'sea', 'sea'].map((p) => <img src={pic(p)} alt="" loading="lazy" />)}</div>
+      <div class="words-on">two days away</div>
+      <div class="sound">{sound.map((h) => <i style={`height:${h}%`} />)}</div>
+      <span class="now" />
+    </div>
+    <div class="tools small">{tools.slice(0, 4).map(([icon, label]) => <span><i><ToolIcon name={icon} /></i><small>{label}</small></span>)}</div>
+  </div>
+)}
+
+{name === 'captions' && (
+  <div class="screen">
+    <div class="edit"><small>Back</small><b>Captions</b><i class="save">Done</i></div>
+    <div class="said"><img src={pic('hiker')} alt="" loading="lazy" /><p>Wait for <mark>the view</mark></p></div>
+    {captions.map(([at, text], i) => <div class:list={['cap', i === 1 && 'on']}><small>{at}</small><b>{text}</b></div>)}
+  </div>
+)}
+
+<style>
+  .screen {
+    position: relative;
+    height: 100%;
+    background: var(--app);
+    color: var(--app-ink);
+    line-height: 1.3;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    padding: 1.7em 0.95em 0.95em;
+  }
+  i {
+    font-style: normal;
+  }
+  b {
+    font-weight: 700;
+  }
+  small {
+    font-size: 0.72em;
+    color: var(--app-mute);
+  }
+  .screen > :not(.sight) {
+    position: relative;
+  }
+  .sight {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 20.8em;
+    -webkit-mask: linear-gradient(#000 45%, transparent);
+    mask: linear-gradient(#000 45%, transparent);
+  }
+  .sight > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  .bar img {
+    width: 1.5em;
+    height: 1.5em;
+  }
+  .bar b {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .av {
+    margin-left: auto;
+    width: 1.9em;
+    height: 1.9em;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(12, 14, 26, 0.45);
+    font-size: 0.75em;
+    font-weight: 800;
+  }
+  .first {
+    display: grid;
+    gap: 1.3em;
+  }
+  .line {
+    margin: 0;
+    margin-top: 1.1em;
+    font-size: 1.72em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    white-space: nowrap;
+    color: #fff;
+    text-shadow: 0 1px 0.5em rgba(0, 0, 0, 0.35);
+  }
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6em 0.3em;
+    margin-top: 1em;
+  }
+  .tools span {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.25em;
+    text-align: center;
+  }
+  .tools i {
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 0.8em;
+    display: grid;
+    place-items: center;
+    background: rgba(20, 22, 38, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .tools i :global(svg) {
+    font-size: 1.15em;
+  }
+  .tools small {
+    font-size: 0.6em;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+    text-shadow: 0 0 0.5em #14162a, 0 0 0.2em #14162a;
+  }
+  .tools.small {
+    margin-top: 0;
+  }
+  .head {
+    font-size: 0.95em;
+    font-weight: 800;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5em;
+  }
+  .cards img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 0.7em;
+  }
+  .screen > .new {
+    position: absolute;
+    right: 0.95em;
+    top: 29.6em;
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.6em 1em 0.6em 0.8em;
+    border-radius: 1.1em;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.86em;
+    font-weight: 800;
+    box-shadow: 0 0.4em 1.2em rgba(0, 0, 0, 0.45);
+  }
+  .home .cards img:last-child {
+    display: none;
+  }
+
+  .edit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .edit b {
+    font-size: 0.86em;
+  }
+  .save {
+    padding: 0.35em 0.85em;
+    border-radius: 1em;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7em;
+    font-weight: 800;
+  }
+  .photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 0.8em;
+    filter: saturate(1.15) hue-rotate(-12deg);
+  }
+  .slide {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .slide i {
+    flex: 1;
+    height: 0.24em;
+    border-radius: 1em;
+    background: linear-gradient(90deg, var(--accent) 80%, #33343f 80%);
+  }
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45em;
+  }
+  .thumbs span {
+    display: grid;
+    justify-items: center;
+    gap: 0.2em;
+  }
+  .thumbs img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 0.6em;
+  }
+  .thumbs .on img {
+    outline: 0.16em solid var(--accent);
+    outline-offset: 0.1em;
+  }
+  .thumbs .on small {
+    color: #fff;
+  }
+
+  .post {
+    height: 16.5em;
+    border-radius: 0.8em;
+    overflow: hidden;
+  }
+  .post img {
+    position: absolute;
+    border: 0.3em solid #fff;
+    box-shadow: 0 0.4em 1em rgba(0, 0, 0, 0.25);
+  }
+  .post .wide {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+    box-shadow: none;
+  }
+  .post b {
+    position: absolute;
+    left: 8%;
+    bottom: 7%;
+    font-size: 1.5em;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-shadow: 0 1px 0.4em rgba(0, 0, 0, 0.4);
+  }
+  .cut {
+    position: absolute;
+    inset: 0 auto 0 50%;
+    border-left: 0.14em dashed rgba(255, 255, 255, 0.85);
+  }
+  .slides {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4em;
+  }
+  .slides span {
+    padding: 0.35em 0;
+    border-radius: 0.6em;
+    background: var(--app-2);
+    color: var(--app-mute);
+    text-align: center;
+    font-size: 0.76em;
+    font-weight: 700;
+  }
+  .slides .on {
+    background: #2b2d3a;
+    color: #fff;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45em;
+  }
+  .row span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    padding: 0.6em 0;
+    border-radius: 0.8em;
+    background: var(--app-2);
+    font-size: 0.76em;
+    font-weight: 700;
+  }
+
+  .play {
+    height: 13em;
+    border-radius: 0.8em;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .play > i {
+    position: relative;
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(10, 11, 17, 0.5);
+    color: #fff;
+  }
+  .time {
+    display: grid;
+    gap: 0.35em;
+  }
+  .clips {
+    display: flex;
+    gap: 1px;
+    height: 2.8em;
+    border-radius: 0.5em;
+    overflow: hidden;
+  }
+  .clips img {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+  .words-on {
+    width: 55%;
+    margin-left: 12%;
+    padding: 0.35em 0.7em;
+    border-radius: 0.5em;
+    background: #4f46e5;
+    color: #fff;
+    font-size: 0.7em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .sound {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    height: 1.7em;
+    padding: 0.2em 0.4em;
+    border-radius: 0.5em;
+    background: #0f3d38;
+  }
+  .sound i {
+    flex: 1;
+    background: #2dd4bf;
+    border-radius: 1px;
+  }
+  .now {
+    position: absolute;
+    left: 38%;
+    top: -0.3em;
+    bottom: -0.3em;
+    width: 0.16em;
+    border-radius: 1em;
+    background: #fff;
+  }
+  .said {
+    height: 15em;
+    border-radius: 0.8em;
+    overflow: hidden;
+  }
+  .said img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .said p {
+    position: absolute;
+    inset: auto 0 1.1em;
+    margin: 0;
+    text-align: center;
+    font-size: 1.12em;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 1px 0.4em #000;
+  }
+  mark {
+    background: none;
+    color: #ffd84d;
+  }
+  .cap {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.55em 0.7em;
+    border-radius: 0.7em;
+    background: var(--app-2);
+  }
+  .cap b {
+    font-size: 0.76em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cap.on {
+    background: #2b2d3a;
+  }
+
+  .web {
+    padding: 1em 1.4em;
+    gap: 0.6em;
+  }
+  .web .first {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2em;
+    align-items: center;
+    padding: 1em 0 1.1em;
+  }
+  .web .line {
+    margin-top: 0;
+    font-size: 2em;
+  }
+  .web .tools {
+    margin-top: 0;
+  }
+  .web .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7em;
+  }
+  .web > .new {
+    display: none;
+  }
+  .web .sight > img {
+    object-position: 50% 52%;
+  }
+</style>
