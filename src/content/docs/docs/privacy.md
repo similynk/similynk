@@ -9,7 +9,7 @@ Similynk makes **Ship**, **Muso** and **GrainPause**: the Android apps and the w
 
 ## What we collect
 
-**Your account.** When you sign in with Google we receive your name, email address and profile photo. If you sign up with an email and password instead, we store your email; your password is stored only as a secure hash by our sign-in provider. One Similynk account works in Ship, Muso and GrainPause.
+**Your account.** When you sign in with Google we receive your name, email address and profile photo. We use them only to create your account and show your profile, and we can't see anything else in your Google account. If you sign up with an email and password instead, we store your email; your password is stored only as a secure hash by our sign-in provider. One Similynk account works in Ship, Muso and GrainPause.
 
 **What you add to your profile.** Your name, photo, banner and bio, and, if you choose to add them, your birthday, anniversary and phone number.
 

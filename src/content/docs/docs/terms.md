@@ -23,6 +23,7 @@ What you post, send and upload stays yours. You give us permission to store it a
 
 - Harass, threaten, bully or impersonate anyone.
 - Share anything that sexually exploits or endangers children. We remove it, close the account and report it to the authorities. See our [Child safety standards](/docs/child-safety/).
+- Make or share intimate or sexual images of anyone without their consent. This includes real photos, edited ones and ones made with AI. We remove them and close the account.
 - Share content that is illegal, violent, hateful, or that you don't have the right to share.
 - Send spam, scams or malware, or try to break into accounts or the service.
 - Add people to your family tree or circles to mislead or deceive.

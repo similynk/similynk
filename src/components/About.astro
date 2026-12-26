@@ -1,0 +1,106 @@
+---
+// Says plainly what Similynk is and why it asks for a Google sign-in. Google checks this page for both.
+const apps = [
+  { icon: '/ship-icon.svg', name: 'Ship', kind: 'Messaging and family', text: 'Chat with family and friends, build your family tree, and share photos and stories with the people you choose.' },
+  { icon: '/muso-icon.svg', name: 'Muso', kind: 'Music player', text: 'Play and download music, make playlists, and listen together in Rooms.' },
+  { icon: '/grainpause-icon.svg', name: 'GrainPause', kind: 'Photo editor, coming soon', text: 'Crop your photos, fix light and colour, add film looks and text, and make collages.' },
+  { icon: '/grainplay-icon.svg', name: 'GrainPlay', kind: 'Video editor, coming soon', text: 'Cut your clips together and add music, words and captions.' },
+];
+---
+
+<section class="band alt" id="about">
+  <div class="wrap">
+    <div class="kicker">
+      <h2>What Similynk is.</h2>
+      <p>
+        Similynk makes apps for staying close to your people, listening to music, and editing your own photos and
+        videos. You sign in once, and the same account works in all of them.
+      </p>
+    </div>
+    <ul class="apps">
+      {
+        apps.map((a) => (
+          <li>
+            <img src={a.icon} alt="" width="44" height="44" />
+            <h3>{a.name}</h3>
+            <small>{a.kind}</small>
+            <p>{a.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="notes">
+      <div>
+        <h3>Why we ask you to sign in with Google</h3>
+        <p>
+          To create your Similynk account and show your profile. We only receive your name, email address and profile
+          photo, and we can't see anything else in your Google account. See our <a href="/docs/privacy/">privacy policy</a>.
+        </p>
+      </div>
+      <div>
+        <h3>Your own photos, edited with care</h3>
+        <p>
+          Our editors change the colour, light and layout of your photos and videos. They don't create people or pictures
+          with AI. Intimate images of anyone without their consent are never allowed. See our <a href="/docs/terms/">rules</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .apps {
+    list-style: none;
+    margin: 44px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .apps li,
+  .notes > div {
+    border: 1px solid var(--line-2);
+    border-radius: 20px;
+    background: var(--panel);
+    padding: 20px;
+  }
+  img {
+    display: block;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  h3 {
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  small {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+  li p,
+  .notes p {
+    margin-top: 10px;
+    font-size: 14.5px;
+    color: var(--ink-2);
+  }
+  .notes {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 960px) {
+    .apps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .apps,
+    .notes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
